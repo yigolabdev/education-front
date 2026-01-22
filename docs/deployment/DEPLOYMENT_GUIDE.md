@@ -1,4 +1,4 @@
-# 🚀 Learning Elevate - GitHub + AWS S3 자동 배포 가이드
+# 🚀 Education Front - GitHub + AWS S3 자동 배포 가이드
 
 ## 📋 목차
 
@@ -12,7 +12,7 @@
 
 ## 개요
 
-이 가이드는 Learning Elevate 프론트엔드를 GitHub에 push하면 자동으로 AWS S3에 배포되는 CI/CD 파이프라인을 구축하는 방법을 안내합니다.
+이 가이드는 Education Front 프론트엔드를 GitHub에 push하면 자동으로 AWS S3에 배포되는 CI/CD 파이프라인을 구축하는 방법을 안내합니다.
 
 ### 🎯 목표
 ```
@@ -54,7 +54,7 @@
 **AWS Console** → **S3** → **버킷 만들기**
 
 ```
-버킷 이름: learning-elevate-frontend
+버킷 이름: education-front-deploy
 AWS 리전: ap-northeast-2 (서울)
 퍼블릭 액세스 차단: ❌ 체크 해제 (모든 항목)
 ```
@@ -74,13 +74,13 @@ AWS 리전: ap-northeast-2 (서울)
       "Effect": "Allow",
       "Principal": "*",
       "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::learning-elevate-frontend/*"
+      "Resource": "arn:aws:s3:::education-front-deploy/*"
     }
   ]
 }
 ```
 
-⚠️ `learning-elevate-frontend`를 실제 버킷 이름으로 변경!
+⚠️ `education-front-deploy`를 실제 버킷 이름으로 변경!
 
 ### 1-3. 정적 웹사이트 호스팅 활성화
 
@@ -94,7 +94,7 @@ AWS 리전: ap-northeast-2 (서울)
 
 **저장 후 엔드포인트 URL 복사**:
 ```
-http://learning-elevate-frontend.s3-website.ap-northeast-2.amazonaws.com
+http://education-front-deploy.s3-website.ap-northeast-2.amazonaws.com
 ```
 
 ### 1-4. CORS 설정
@@ -140,7 +140,7 @@ http://learning-elevate-frontend.s3-website.ap-northeast-2.amazonaws.com
 **GitHub** → **New repository**
 
 ```
-Repository name: learning-elevate
+Repository name: education-front
 Description: AI-powered learning management platform
 Visibility: Public 또는 Private
 Initialize: ❌ 체크하지 않음
@@ -149,7 +149,7 @@ Initialize: ❌ 체크하지 않음
 ### 2-2. 저장소 URL 복사
 
 ```
-https://github.com/YOUR_USERNAME/learning-elevate.git
+https://github.com/yigolabdev/education-front.git
 ```
 
 ---
@@ -177,7 +177,7 @@ Value: [Step 1-5에서 받은 비밀 액세스 키]
 #### Secret 3: AWS_S3_BUCKET
 ```
 Name: AWS_S3_BUCKET
-Value: learning-elevate-frontend
+Value: education-front-deploy
 ```
 
 #### Secret 4: AWS_REGION
@@ -218,8 +218,8 @@ git status
 ### 4-3. GitHub 원격 저장소 추가
 
 ```bash
-# 원격 저장소 추가 (YOUR_USERNAME 변경!)
-git remote add origin https://github.com/YOUR_USERNAME/learning-elevate.git
+# 원격 저장소 추가
+git remote add origin https://github.com/yigolabdev/education-front.git
 
 # 확인
 git remote -v
@@ -232,7 +232,7 @@ git remote -v
 git add .
 
 # 커밋
-git commit -m "Initial commit: Learning Elevate with CI/CD setup"
+git commit -m "Initial commit: Education Front with CI/CD setup"
 
 # 메인 브랜치 설정
 git branch -M main
@@ -272,10 +272,10 @@ git push -u origin main
 
 브라우저에서 S3 엔드포인트 접속:
 ```
-http://learning-elevate-frontend.s3-website.ap-northeast-2.amazonaws.com
+http://education-front-deploy.s3-website.ap-northeast-2.amazonaws.com
 ```
 
-🎉 **Learning Elevate가 표시되면 성공!**
+🎉 **Education Front가 표시되면 성공!**
 
 ---
 
@@ -496,7 +496,7 @@ git push
 
 ## 🎉 축하합니다!
 
-Learning Elevate가 성공적으로 배포되었습니다!
+Education Front가 성공적으로 배포되었습니다!
 
 **웹사이트 URL**: 
 ```

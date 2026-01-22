@@ -133,3 +133,56 @@ export const getStudentAssignmentDetail = async (assignmentId: string): Promise<
   return assignment ? { ...assignment } : null;
 };
 
+/**
+ * Submit assignment answers
+ * Creates a submission with AI grading simulation
+ */
+export const submitAssignment = async (
+  assignmentId: string,
+  answers: Array<{ questionId: string; answer: string }>
+): Promise<{ submissionId: string; success: boolean }> => {
+  await delay(1500); // Simulate AI processing time
+  
+  // Import from englishSubmissions for creating real submission
+  const { createStudentSubmission } = await import('./englishSubmissions');
+  
+  // Update assignment status to completed
+  const assignment = mockAssignments.find((a) => a.id === assignmentId);
+  if (assignment) {
+    assignment.status = 'completed';
+    assignment.completedQuestions = assignment.totalQuestions;
+    assignment.lastAttemptedAt = new Date().toISOString();
+    
+    // Create answer Map
+    const answerMap = new Map<string, string>();
+    answers.forEach(a => answerMap.set(a.questionId, a.answer));
+    
+    // Create submission with AI grading
+    const submissionId = await createStudentSubmission(
+      'student-1', // Mock student ID
+      'Student User',
+      assignmentId,
+      assignment.title,
+      'class-1',
+      assignment.className,
+      answerMap
+    );
+    
+    // Mock score calculation (will be overridden by AI grading)
+    const avgScore = Math.floor(Math.random() * 20) + 75; // 75-95 range
+    assignment.score = avgScore;
+    assignment.latestFeedbackSummary = 'AI has analyzed your submission. Check detailed feedback for improvements.';
+    
+    return {
+      submissionId,
+      success: true,
+    };
+  }
+  
+  // Fallback
+  return {
+    submissionId: assignmentId,
+    success: true,
+  };
+};
+

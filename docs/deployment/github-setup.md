@@ -8,7 +8,7 @@
 3. **"New repository"** 선택
 
 ### 1-2. 저장소 설정
-- **Repository name**: `learning-elevate`
+- **Repository name**: `education-front`
 - **Description**: `AI-powered learning management platform for teachers and students`
 - **Visibility**: 
   - ✅ **Public** (공개) 또는
@@ -71,7 +71,7 @@ cat .gitignore
 
 #### Secret 3: AWS_S3_BUCKET
 - **Name**: `AWS_S3_BUCKET`
-- **Value**: S3 버킷 이름 (예: `learning-elevate-frontend`)
+- **Value**: S3 버킷 이름 (예: `education-front-deploy`)
 - "Add secret" 클릭
 
 #### Secret 4: AWS_REGION
@@ -92,14 +92,14 @@ CloudFront를 사용하는 경우:
 ### 4-1. GitHub 저장소 URL 복사
 - GitHub 저장소 페이지에서 "Code" 버튼 클릭
 - HTTPS 또는 SSH URL 복사
-  - HTTPS: `https://github.com/your-username/learning-elevate.git`
-  - SSH: `git@github.com:your-username/learning-elevate.git`
+  - HTTPS: `https://github.com/yigolabdev/education-front.git`
+  - SSH: `git@github.com:yigolabdev/education-front.git`
 
 ### 4-2. 로컬에서 원격 저장소 추가
 
 ```bash
 # 원격 저장소 추가
-git remote add origin https://github.com/your-username/learning-elevate.git
+git remote add origin https://github.com/yigolabdev/education-front.git
 
 # 원격 저장소 확인
 git remote -v
@@ -234,7 +234,7 @@ git config --global --list
 
 ### 8-3. 웹사이트 접속
 - S3 웹사이트 엔드포인트로 접속하여 배포 확인
-- 예: `http://learning-elevate-frontend.s3-website.ap-northeast-2.amazonaws.com`
+- 예: `http://education-front-deploy.s3-website.ap-northeast-2.amazonaws.com`
 
 ---
 

@@ -162,9 +162,10 @@ export const getStudentApprovedSubmissions = async (studentId: string): Promise<
 };
 
 // 특정 제출물의 최종 피드백 가져오기 (학생용)
+// 제출 직후에도 AI 피드백을 볼 수 있도록 status 체크 제거
 export const getSubmissionFeedback = async (submissionId: string): Promise<EnglishSubmission | null> => {
   await delay();
-  const submission = mockSubmissions.find(s => s.id === submissionId && s.status === 'approved');
+  const submission = mockSubmissions.find(s => s.id === submissionId);
   return submission || null;
 };
 
@@ -172,5 +173,77 @@ export const getSubmissionFeedback = async (submissionId: string): Promise<Engli
 export const getChildSubmissions = async (childId: string): Promise<EnglishSubmission[]> => {
   await delay();
   return mockSubmissions.filter(s => s.studentId === childId && s.status === 'approved');
+};
+
+// 학생 제출물 생성 (제출 시)
+export const createStudentSubmission = async (
+  studentId: string,
+  studentName: string,
+  assignmentId: string,
+  assignmentTitle: string,
+  classId: string,
+  className: string,
+  answers: Map<string, string>
+): Promise<string> => {
+  await delay(500);
+  
+  // Generate questions based on answers
+  // For demo, we'll use the question IDs from the answers
+  const questionIds = Array.from(answers.keys());
+  const questions: EnglishQuestion[] = [];
+  
+  // Generate mock questions based on IDs
+  questionIds.forEach((id, index) => {
+    const difficulty: 'beginner' | 'intermediate' | 'advanced' = 
+      id.includes('q1') ? 'beginner' : 
+      id.includes('q2') ? 'intermediate' : 'advanced';
+    
+    const type: 'grammar' | 'vocabulary' | 'reading' | 'writing' = 
+      id.includes('q1') ? 'grammar' : 
+      id.includes('q2') ? 'vocabulary' : 'writing';
+    
+    questions.push({
+      id,
+      type,
+      difficulty,
+      title: `Question ${index + 1}`,
+      question: type === 'grammar' 
+        ? 'Fill in the blank with the correct form of the verb:\n\nShe _____ (play) tennis every Saturday.'
+        : type === 'vocabulary'
+        ? 'Choose the word that is closest in meaning to "magnificent":\n\nA) Terrible\nB) Splendid\nC) Ordinary\nD) Small'
+        : 'Write a short paragraph (5-7 sentences) about your favorite hobby.',
+      correctAnswer: type === 'grammar' ? 'plays' : type === 'vocabulary' ? 'B' : '',
+      rubric: 'AI grading rubric',
+      conceptTags: [type],
+      estimatedTime: 5,
+    });
+  });
+  
+  // Create new submission
+  const submissionId = `submission-${Date.now()}`;
+  const newSubmission: EnglishSubmission = {
+    id: submissionId,
+    studentId,
+    studentName,
+    assignmentId,
+    assignmentTitle,
+    classId,
+    className,
+    submittedAt: new Date().toISOString(),
+    questions,
+    answers,
+    aiGradingResults: new Map(),
+    overallScore: 0,
+    overallFeedback: '',
+    status: 'pending_teacher',
+  };
+  
+  // Perform AI grading
+  const gradedSubmission = performAIGrading(newSubmission);
+  
+  // Add to mock submissions
+  mockSubmissions.push(gradedSubmission);
+  
+  return submissionId;
 };
 

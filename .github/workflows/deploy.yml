@@ -3,8 +3,8 @@ name: Deploy to AWS S3
 on:
   push:
     branches:
-      - main  # main 브랜치에 push될 때 실행
-  workflow_dispatch:  # 수동 실행 가능
+      - main  # main 브랜치에 push 시 자동 배포
+  workflow_dispatch:  # 수동 실행도 가능
 
 jobs:
   build-and-deploy:
@@ -32,7 +32,7 @@ jobs:
       - name: Create .env.production file
         working-directory: ./frontend
         run: |
-          echo "VITE_API_BASE_URL=${{ secrets.VITE_API_BASE_URL || 'https://api.learning-elevate.com/api' }}" > .env.production
+          echo "VITE_API_BASE_URL=${{ secrets.VITE_API_BASE_URL || 'https://api.education-front.com/api' }}" > .env.production
           echo "VITE_API_TIMEOUT=10000" >> .env.production
           echo "VITE_USE_MOCK_API=true" >> .env.production
           echo "VITE_APP_ENV=production" >> .env.production

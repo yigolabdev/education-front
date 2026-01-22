@@ -49,11 +49,12 @@ import { StudentDetail } from '../pages/Teacher/Students/StudentDetail';
 import { StudentHome } from '../pages/Student/Home/StudentHome';
 import { StudentAssignmentList } from '../pages/Student/Assignments/AssignmentList';
 import { StudentAssignmentDetail } from '../pages/Student/Assignments/AssignmentDetail';
-import { StudentSolve } from '../pages/Student/Solve/StudentSolve';
+import { AssignmentSolve } from '../pages/Student/Assignments/AssignmentSolve';
 import { StudentPractice } from '../pages/Student/Practice/Practice';
 import { HistoryList as StudentHistoryList } from '../pages/Student/History/HistoryList';
 import { HistoryDetail } from '../pages/Student/History/HistoryDetail';
 import { FeedbackDetail } from '../pages/Student/Feedback/FeedbackDetail';
+import { FeedbackResult } from '../pages/Student/Feedback/FeedbackResult';
 import { StudentProfile } from '../pages/Student/Profile/StudentProfile';
 
 // Parent Pages
@@ -329,18 +330,10 @@ export const AppRoutes = () => {
         }
       />
       <Route
-        path="/student/practice/:id/solve"
-        element={
-          <StudentRoute>
-            <StudentSolve />
-          </StudentRoute>
-        }
-      />
-      <Route
         path="/student/assignments/:id/solve"
         element={
           <StudentRoute>
-            <StudentSolve />
+            <AssignmentSolve />
           </StudentRoute>
         }
       />
@@ -386,6 +379,14 @@ export const AppRoutes = () => {
       />
       <Route
         path="/student/feedback/:id"
+        element={
+          <StudentRoute>
+            <FeedbackResult />
+          </StudentRoute>
+        }
+      />
+      <Route
+        path="/student/feedback/:id/detail"
         element={
           <StudentRoute>
             <MainLayout>
